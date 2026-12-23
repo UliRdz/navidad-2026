@@ -1,0 +1,14 @@
+.backdrop { position: fixed; inset: 0; z-index: -1; background: center/cover; }
+.backdrop::after { content: ''; position: absolute; inset: 0; background: #06180fa6; }
+.home { overflow: hidden; }
+.hero { height: 100svh; display: grid; place-items: center; perspective: 1000px; }
+.hero > * { grid-area: 1 / 1; }
+.tree { height: 85svh; max-width: 90vw; object-fit: contain; }
+div.tree { height: auto; font-size: min(70vw, 60svh); line-height: 1; }
+.title { z-index: 1; text-shadow: 0 3px 18px #000; padding: 0 1rem; }
+.title h1 { font-size: clamp(3.2rem, 11vw, 8rem); color: var(--gold); }
+.title h2 { font-size: clamp(2rem, 6vw, 4rem); }
+.families { list-style: none; width: min(92%, 30rem); margin: 0 auto; padding-bottom: 20svh; display: grid; gap: 1rem; perspective: 800px; }
+.families a { display: flex; align-items: center; gap: 1rem; padding: .7rem; border: 1px solid var(--gold); border-radius: 99px; background: #0b2a1fe6; color: var(--snow); text-decoration: none; font-size: 1.15rem; }
+.avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; overflow: hidden; background: var(--berry); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
