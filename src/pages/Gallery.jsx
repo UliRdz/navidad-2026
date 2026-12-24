@@ -7,7 +7,7 @@ export default function Gallery() {
   const { id } = useParams()
   const family = families.find(f => f.id === id)
   if (!family) return <Navigate to="/" replace />
-  const urls = (photos[id] || []).map(name => ({ name, src: asset(`photos/${id}/${encodeURIComponent(name)}`) }))
+  const urls = (photos[id] || []).map(({ name, path }) => ({ name, src: asset(path) }))
   return (
     <main className="gallery">
       <Link to="/" className="back">Volver al inicio</Link>

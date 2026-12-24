@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
 import AnimatedTitle from '../components/AnimatedTitle'
 import ChristmasTree from '../components/ChristmasTree'
 import FamilyCard from '../components/FamilyCard'
-import { families, asset } from '../data/families'
-import { list } from '../animations/Animation'
+import { families, background } from '../data/families'
 
 export default function Home() {
   const [ready, setReady] = useState(document.readyState === 'complete')
@@ -15,14 +13,17 @@ export default function Home() {
   }, [])
   return (
     <main className="home">
-      <div className="backdrop" style={{ backgroundImage: `url(${asset('assets/christmas-background.webp')})` }} />
+      <div className="backdrop" style={{ backgroundImage: background && `url("${background}")` }} />
       <section className="hero">
-        <ChristmasTree ready={ready} />
-        <AnimatedTitle ready={ready} />
+        <div className="stick">
+          <ChristmasTree ready={ready} />
+          <AnimatedTitle ready={ready} />
+        </div>
       </section>
-      <motion.ul className="families" variants={list} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-        {families.map(f => <FamilyCard key={f.id} family={f} />)}
-      </motion.ul>
+      <ul className="families">
+        {families.map((f, i) => <FamilyCard key={f.id} family={f} side={i % 2 ? 1 : -1} />)}
+      </ul>
+      <footer className="notice">Imagenes disponibles a partir del 30 de Diciembre</footer>
     </main>
   )
 }

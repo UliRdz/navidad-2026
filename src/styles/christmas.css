@@ -1,14 +1,26 @@
 .backdrop { position: fixed; inset: 0; z-index: -1; background: center/cover; }
 .backdrop::after { content: ''; position: absolute; inset: 0; background: #06180fa6; }
-.home { overflow: hidden; }
-.hero { height: 100svh; display: grid; place-items: center; perspective: 1000px; }
-.hero > * { grid-area: 1 / 1; }
-.tree { height: 85svh; max-width: 90vw; object-fit: contain; }
-div.tree { height: auto; font-size: min(70vw, 60svh); line-height: 1; }
-.title { z-index: 1; text-shadow: 0 3px 18px #000; padding: 0 1rem; }
-.title h1 { font-size: clamp(3.2rem, 11vw, 8rem); color: var(--gold); }
-.title h2 { font-size: clamp(2rem, 6vw, 4rem); }
-.families { list-style: none; width: min(92%, 30rem); margin: 0 auto; padding-bottom: 20svh; display: grid; gap: 1rem; perspective: 800px; }
-.families a { display: flex; align-items: center; gap: 1rem; padding: .7rem; border: 1px solid var(--gold); border-radius: 99px; background: #0b2a1fe6; color: var(--snow); text-decoration: none; font-size: 1.15rem; }
-.avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; overflow: hidden; background: var(--berry); }
+.home { overflow-x: clip; }
+.hero { height: 170svh; }
+.stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template: 100% / 100%; place-items: center; }
+.stick > * { grid-area: 1 / 1; }
+.tree { width: min(100%, 1100px); height: 100%; display: grid; place-items: center; font-size: 8rem; }
+.tree canvas { width: 100%; height: 100%; }
+.title { z-index: 1; text-shadow: 0 3px 18px #000; padding: 0 1rem; max-width: 100%; }
+.title h1 { font-size: clamp(2.4rem, min(13vw, 20svh), 8rem); color: var(--gold); }
+.title h2 { font-size: clamp(1.6rem, min(7vw, 11svh), 4rem); }
+
+/* Phones: one column, each card is at least 15% of the screen */
+.families { list-style: none; width: 94%; margin: 0 auto; display: grid; gap: 1rem; }
+.families li { display: grid; min-width: 0; }
+.families a { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2rem); min-height: max(17svh, 96px); padding: 1rem clamp(.8rem, 3vw, 2rem); border: 2px solid var(--gold); border-radius: 2rem; background: #0b2a1fe6; color: var(--snow); text-decoration: none; font-size: clamp(1.25rem, 1rem + 1.5vw, 2.4rem); }
+.avatar { width: clamp(68px, min(24vw, 13svh), 180px); aspect-ratio: 1; flex: none; border-radius: 50%; overflow: hidden; background: var(--berry); border: 3px solid var(--gold); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Computers: two columns of taller cards */
+@media (min-width: 900px) {
+  .families { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .families a { min-height: 34svh; }
+  .avatar { width: clamp(110px, min(13vw, 24svh), 240px); }
+}
+.notice { font-family: 'Centralwell', 'Brush Script MT', cursive; font-size: clamp(1.8rem, 6vw, 3rem); color: var(--gold); text-align: center; text-shadow: 0 2px 12px #000; padding: 2rem 1rem 5rem; }
