@@ -23,7 +23,7 @@ export default function Home() {
       <ul className="families">
         {families.map((f, i) => <FamilyCard key={f.id} family={f} side={i % 2 ? 1 : -1} />)}
       </ul>
-      <footer className="notice">Imagenes disponibles a partir del 30 de Diciembre</footer>
+      <footer className="notice">Imagenes disponibles a partir del 30 de Diciembre 2026</footer>
     </main>
   )
 }
