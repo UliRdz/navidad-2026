@@ -15,7 +15,7 @@ export default function AnimatedTitle({ ready }) {
   return (
     <header className="title">
       {line(-300, left, 'h1', 'Feliz Navidad')}
-      {line(300, right, 'h2', 'Garcia Alcantar 2026')}
+      {line(300, right, 'h2', 'Familia Alcantar 2026')}
     </header>
   )
 }
